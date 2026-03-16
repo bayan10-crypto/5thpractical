@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>№5 практикалық жұмыс — Пайыздық және молярлық концентрациялары берілген ерітінділерді дайындау</title>
+  <style>
+    :root {
+      --ink:#1f3352; --muted:#61728f; --line:#d8e3f3; --card:#fff; --soft:#f8fbff;
+      --brand:#2563eb; --brand2:#7c3aed; --good:#16a34a; --bad:#dc2626; --warn:#f59e0b;
+      --shadow:0 14px 32px rgba(24,42,74,.10); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(180deg,#edf4ff 0%,#f9fbff 100%)}
+    .wrap{width:min(1220px,94%);margin:0 auto;padding:20px 0 40px}
+    .hero{background:linear-gradient(135deg,#dbeafe,#f3e8ff);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+    h1,h2,h3,h4,p{margin-top:0} .sub{color:var(--muted)}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .nav button,.btn{border:none;cursor:pointer;font-weight:700;border-radius:14px;padding:12px 16px;background:#173a76;color:#fff;box-shadow:var(--shadow)}
+    .nav button.active{background:linear-gradient(90deg,var(--brand),var(--brand2))}
+    .page{display:none} .page.active{display:block}
+    .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .grid-2-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .carousel-stage{background:#0f172a;border-radius:18px;padding:12px;min-height:340px}
+    .carousel-stage img{width:100%;display:block;border-radius:10px;background:#fff}
+    .controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0}
+    .controls button{border:none;padding:10px 14px;border-radius:12px;background:#1d4ed8;color:#fff;cursor:pointer;font-weight:700}
+    .thumb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-height:320px;overflow:auto}
+    .thumb{width:100%;border:2px solid #d6e2f5;border-radius:12px;cursor:pointer;background:#fff;display:block}
+    .thumb.active{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+    .info-item,.match-box,.test-q,.problem,.lab-box{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eaf1ff;color:#274783;font-size:13px;font-weight:700;margin:4px 6px 4px 0}
+    .summary{margin-top:14px;background:#f8fbff;border:1px solid var(--line);border-radius:18px;padding:16px}
+    .drag-bank,.drop-list{display:grid;gap:10px}
+    .drag-item{padding:11px 12px;background:#e9efff;border:1px solid #bdd0f0;border-radius:14px;cursor:grab}
+    .drop-zone{min-height:56px;border:2px dashed #9fb6da;border-radius:16px;padding:10px;background:#fff;margin-top:10px}
+    .option{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:14px;margin:9px 0;background:#fff;cursor:pointer}
+    .progress{width:100%;height:12px;background:#e8eef9;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}
+    .bar{width:0%;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:.25s ease}
+    .tag-ok{color:var(--good);font-weight:700} .tag-bad{color:var(--bad);font-weight:700}
+
+    .lab-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .controls-grid{display:grid;gap:12px}
+    .row{display:grid;grid-template-columns:150px 1fr 80px;gap:12px;align-items:center}
+    .row input[type=range]{width:100%}
+    .row select,.problem input{padding:10px 12px;border-radius:12px;border:1px solid #bfd0ec}
+    .flask-wrap{display:flex;justify-content:center;align-items:center;min-height:360px}
+    .flask{position:relative;width:210px;height:300px;border:6px solid #1e3a8a;border-top:none;border-radius:0 0 28px 28px;background:linear-gradient(180deg,#ffffff 0%, #f8fbff 100%);overflow:hidden}
+    .neck{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:72px;height:50px;border:6px solid #1e3a8a;border-bottom:none;border-radius:18px 18px 0 0;background:white}
+    .liquid{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,#9ad1ff,#5ba8ff);transition:.35s ease}
+    .crystal-layer{position:absolute;left:12px;right:12px;bottom:8px;height:0%;transition:.35s ease;
+      background:
+      radial-gradient(circle at 10% 70%, #93c5fd 0 8px, transparent 9px),
+      radial-gradient(circle at 25% 82%, #60a5fa 0 9px, transparent 10px),
+      radial-gradient(circle at 45% 65%, #2563eb 0 7px, transparent 8px),
+      radial-gradient(circle at 65% 80%, #1d4ed8 0 8px, transparent 9px),
+      radial-gradient(circle at 85% 72%, #93c5fd 0 7px, transparent 8px);
+    }
+    .label-stick{position:absolute;right:-10px;top:105px;transform:rotate(-90deg);background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-weight:700}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+    .mini .num{font-size:28px;font-weight:800;color:#173a76}
+
+    @media(max-width:950px){
+      .grid-2,.grid-2-eq,.lab-layout{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>№5 практикалық жұмыс</h1>
+      <h2>Пайыздық және молярлық концентрациялары берілген ерітінділерді дайындау</h2>
+      <p class="sub">Интерактивті сайт: презентация каруселі, теориялық ақпарат, виртуалды зертхана, drag & drop сәйкестендіру, күрделі тест және әртүрлі концентрация бойынша есептер.</p>
+      <div class="nav">
+        <button class="tab-btn active" onclick="showPage('page1', this)">1-бет: Теория және презентация</button>
+        <button class="tab-btn" onclick="showPage('page2', this)">2-бет: Виртуалды зертхана</button>
+        <button class="tab-btn" onclick="showPage('page3', this)">3-бет: Сәйкестендіру</button>
+        <button class="tab-btn" onclick="showPage('page4', this)">4-бет: Күрделі тест</button>
+        <button class="tab-btn" onclick="showPage('page5', this)">5-бет: Есептер</button>
+      </div>
+    </section>
+
+    <section id="page1" class="page active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Презентация фото карусель</h2>
+          <p class="sub">Жіберілген презентация слайдтары сурет түрінде ашылады.</p>
+          <div class="carousel-stage">
+            <img id="mainSlide" src="slides/slide-1.png" alt="Слайд">
+          </div>
+          <div class="controls">
+            <button onclick="prevSlide()">← Алдыңғы</button>
+            <strong id="slideTitle" style="color:#173a76;">Слайд 1 / 7</strong>
+            <button onclick="nextSlide()">Келесі →</button>
+          </div>
+          <div class="thumb-grid">
+            <img src="slides/slide-1.png" class="thumb" onclick="showSlide(0)" alt="Слайд 1">
+<img src="slides/slide-2.png" class="thumb" onclick="showSlide(1)" alt="Слайд 2">
+<img src="slides/slide-3.png" class="thumb" onclick="showSlide(2)" alt="Слайд 3">
+<img src="slides/slide-4.png" class="thumb" onclick="showSlide(3)" alt="Слайд 4">
+<img src="slides/slide-5.png" class="thumb" onclick="showSlide(4)" alt="Слайд 5">
+<img src="slides/slide-6.png" class="thumb" onclick="showSlide(5)" alt="Слайд 6">
+<img src="slides/slide-7.png" class="thumb" onclick="showSlide(6)" alt="Слайд 7">
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Қосымша теориялық ақпарат</h2>
+          <div class="info-item">
+            <h3>Пайыздық концентрация</h3>
+            <p>Пайыздық концентрация ерітіндідегі еріген зат массасының бүкіл ерітінді массасына қатынасын көрсетеді.</p>
+            <span class="pill">ω = m(зат) / m(ерітінді) × 100%</span>
+          </div>
+          <div class="info-item">
+            <h3>Молярлық концентрация</h3>
+            <p>Молярлық концентрация — 1 литр ерітіндідегі еріген заттың зат мөлшері. Өлшем бірлігі: моль/л.</p>
+            <span class="pill">C = n / V</span>
+            <span class="pill">n = m / M</span>
+          </div>
+          <div class="info-item">
+            <h3>Практикалық жұмыстың мақсаты</h3>
+            <p>Берілген концентрацияға сәйкес ерітінді дайындау, қажетті зат массасын есептеу, өлшеуіш колба мен таразыны дұрыс пайдалану.</p>
+          </div>
+          <div class="info-item">
+            <h3>Жұмыс барысының мәні</h3>
+            <p>Алдымен еріген заттың қажетті массасы есептеледі. Сосын ол аз көлемдегі суда ерітіліп, кейін өлшеуіш колбада белгі сызығына дейін сумен жеткізіледі және мұқият араластырылады.</p>
+          </div>
+          <div class="info-item">
+            <h3>Маңызды ескерту</h3>
+            <p>Молярлық концентрация есептерінде көлемді міндетті түрде литрмен алу керек. Пайыздық концентрацияда ерітіндінің толық массасы есепке алынады.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page2" class="page">
+      <div class="card">
+        <h2>Виртуалды зертхана</h2>
+        <p class="sub">Ерітінді түрін, концентрацияны және көлемді таңдап, қажетті зат массасын автоматты есептеп көріңіз. Содан кейін «Дайындау» батырмасын басып, виртуалды колбадағы процесті бақылаңыз.</p>
+
+        <div class="lab-layout">
+          <div>
+            <div class="lab-box controls-grid">
+              <div class="row">
+                <label><strong>Тұз</strong></label>
+                <select id="soluteSelect" onchange="updateLabCalc()">
+                  <option value="NaCl">NaCl (ас тұзы), M = 58.44 г/моль</option>
+                  <option value="CuSO4">CuSO₄·5H₂O, M = 249.68 г/моль</option>
+                </select>
+                <span></span>
+              </div>
+
+              <div class="row">
+                <label><strong>Концентрация түрі</strong></label>
+                <select id="concType" onchange="updateLabCalc()">
+                  <option value="percent">Пайыздық (%)</option>
+                  <option value="molar">Молярлық (M)</option>
+                </select>
+                <span></span>
+              </div>
+
+              <div class="row">
+                <label><strong>Концентрация мәні</strong></label>
+                <input type="range" id="concRange" min="1" max="20" step="1" value="10" oninput="updateLabCalc()">
+                <span id="concLabel">10 %</span>
+              </div>
+
+              <div class="row">
+                <label><strong>Көлем / масса</strong></label>
+                <input type="range" id="volumeRange" min="50" max="200" step="10" value="100" oninput="updateLabCalc()">
+                <span id="volumeLabel">100 мл</span>
+              </div>
+
+              <div class="mini-grid">
+                <div class="mini">
+                  <div class="sub">Қажетті зат массасы</div>
+                  <div class="num" id="neededMass">0 г</div>
+                </div>
+                <div class="mini">
+                  <div class="sub">Еріту үшін су</div>
+                  <div class="num" id="neededWater">0 мл</div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn" onclick="runLabStep()">Дайындау</button>
+                <button class="btn" style="background:#475569" onclick="resetLab()">Қайта бастау</button>
+                <button class="btn" style="background:#16a34a" onclick="presetMolar()">0.2 M мысал</button>
+              </div>
+            </div>
+
+            <div class="summary" id="labSummary">Параметрлерді таңдаңыз. Бағдарлама қажетті зат массасын есептейді.</div>
+          </div>
+
+          <div>
+            <div class="flask-wrap">
+              <div class="flask">
+                <div class="neck"></div>
+                <div class="liquid" id="liquid"></div>
+                <div class="crystal-layer" id="crystalLayer"></div>
+                <div class="label-stick" id="flaskLabel">NaCl</div>
+              </div>
+            </div>
+            <div class="summary" id="labSteps">
+              1) Тұз массасын есептеу.<br>
+              2) Өлшеуіш колбаға салу.<br>
+              3) Аз мөлшерде су құйып еріту.<br>
+              4) Белгіге дейін жеткізу.<br>
+              5) Араластыру.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page3" class="page">
+      <div class="grid-2-eq">
+        <div class="card">
+          <h2>Карточкалар</h2>
+          <p class="sub">Анықтамаларды және формулаларды тиісті ұяшықтарға апарыңыз.</p>
+          <div class="drag-bank" id="dragBank"></div>
+        </div>
+        <div class="card">
+          <h2>Сәйкестендіру ұяшықтары</h2>
+          <div class="drop-list" id="dropAreas"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn" onclick="checkMatch()">Тексеру</button>
+            <button class="btn" style="background:#475569" onclick="resetMatch()">Қайта бастау</button>
+          </div>
+          <div class="summary" id="matchSummary">Барлық ұғымдарды дұрыс сәйкестендіріңіз.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page4" class="page">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;">
+          <div>
+            <h2>Күрделі деңгейдегі тест</h2>
+            <p class="sub">10 сұрақ. Прогресс автоматты түрде жаңарады.</p>
+          </div>
+          <div>
+            <button class="btn" onclick="gradeTest()">Нәтижені шығару</button>
+            <button class="btn" style="background:#475569" onclick="renderTest()">Қайта бастау</button>
+          </div>
+        </div>
+        <div class="progress"><div class="bar" id="testBar"></div></div>
+        <div id="testContainer"></div>
+        <div class="summary" id="testSummary">Жауаптарды таңдаңыз.</div>
+      </div>
+    </section>
+
+    <section id="page5" class="page">
+      <div class="card">
+        <h2>Әртүрлі концентрациядағы ерітінділер бойынша есептер</h2>
+        <p class="sub">Пайыздық және молярлық концентрацияға қатысты есептер. Жауапты енгізіп, тексеріңіз.</p>
+        <div id="problemsContainer"></div>
+        <div class="summary" id="problemsSummary">Есептерді орындауды бастаңыз.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    // Carousel
+    const slides = [
+      'slides/slide-1.png',
+      'slides/slide-2.png',
+      'slides/slide-3.png',
+      'slides/slide-4.png',
+      'slides/slide-5.png',
+      'slides/slide-6.png',
+      'slides/slide-7.png'
+    ];
+    let currentSlide = 0;
+    function showSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      currentSlide = index;
+      document.getElementById('mainSlide').src = slides[index];
+      document.getElementById('slideTitle').textContent = `Слайд ${index + 1} / ${slides.length}`;
+      document.querySelectorAll('.thumb').forEach((img, i) => img.classList.toggle('active', i === index));
+    }
+    function prevSlide() { showSlide(currentSlide - 1); }
+    function nextSlide() { showSlide(currentSlide + 1); }
+
+    // Virtual lab
+    const molarMass = { NaCl: 58.44, CuSO4: 249.68 };
+    let labStep = 0;
+
+    function updateLabCalc() {
+      const solute = document.getElementById('soluteSelect').value;
+      const type = document.getElementById('concType').value;
+      const conc = Number(document.getElementById('concRange').value);
+      const vol = Number(document.getElementById('volumeRange').value);
+
+      document.getElementById('flaskLabel').textContent = solute;
+      document.getElementById('volumeLabel').textContent = vol + ' мл';
+      document.getElementById('concLabel').textContent = type === 'percent' ? conc + ' %' : conc / 10 + ' M';
+
+      let neededMass = 0;
+      let water = vol;
+
+      if (type === 'percent') {
+        neededMass = vol * conc / 100; // educational simplification: 1 ml ~ 1 g
+        water = Math.max(0, vol - neededMass);
+      } else {
+        const C = conc / 10;
+        const V = vol / 1000;
+        neededMass = C * V * molarMass[solute];
+        water = vol;
+      }
+
+      document.getElementById('neededMass').textContent = neededMass.toFixed(2) + ' г';
+      document.getElementById('neededWater').textContent = water.toFixed(0) + ' мл';
+      document.getElementById('labSummary').innerHTML = `
+        <strong>Есептеу:</strong><br>
+        Ерітінді түрі: <strong>${type === 'percent' ? 'пайыздық' : 'молярлық'}</strong><br>
+        Тұз: <strong>${solute}</strong><br>
+        Қажетті зат массасы: <strong>${neededMass.toFixed(2)} г</strong><br>
+        Қолданылатын су мөлшері: <strong>${water.toFixed(0)} мл</strong>
+      `;
+    }
+
+    function runLabStep() {
+      labStep++;
+      const liquid = document.getElementById('liquid');
+      const crystals = document.getElementById('crystalLayer');
+      const steps = [
+        '1) Таразыда қажетті тұз массасы өлшенді.',
+        '2) Тұз өлшеуіш колбаға салынды.',
+        '3) Аз мөлшерде су құйылып, тұз ерітілді.',
+        '4) Белгі сызығына дейін су жеткізілді.',
+        '5) Колба төңкеріліп, ерітінді толық араластырылды.'
+      ];
+      liquid.style.height = Math.min(82, 18 + labStep * 12) + '%';
+      crystals.style.height = labStep < 3 ? (18 - labStep * 4) + '%' : '0%';
+      document.getElementById('labSteps').innerHTML = steps.slice(0, Math.min(labStep, 5)).join('<br>');
+      if (labStep >= 5) {
+        document.getElementById('labSteps').innerHTML += '<br><br><strong>✅ Ерітінді дайын.</strong>';
+        labStep = 5;
+      }
+    }
+
+    function resetLab() {
+      labStep = 0;
+      document.getElementById('liquid').style.height = '45%';
+      document.getElementById('crystalLayer').style.height = '14%';
+      document.getElementById('labSteps').innerHTML = '1) Тұз массасын есептеу.<br>2) Өлшеуіш колбаға салу.<br>3) Аз мөлшерде су құйып еріту.<br>4) Белгіге дейін жеткізу.<br>5) Араластыру.';
+      document.getElementById('soluteSelect').value = 'NaCl';
+      document.getElementById('concType').value = 'percent';
+      document.getElementById('concRange').value = 10;
+      document.getElementById('volumeRange').value = 100;
+      updateLabCalc();
+    }
+
+    function presetMolar() {
+      document.getElementById('soluteSelect').value = 'CuSO4';
+      document.getElementById('concType').value = 'molar';
+      document.getElementById('concRange').value = 2; // 0.2 M
+      document.getElementById('volumeRange').value = 100;
+      updateLabCalc();
+    }
+
+    // Match
+    const matchPairs = [
+      ['Пайыздық концентрация', 'Еріген зат массасының ерітінді массасына қатынасы'],
+      ['Молярлық концентрация', '1 литр ерітіндідегі зат мөлшері'],
+      ['C = n / V', 'Молярлық концентрация формуласы'],
+      ['ω = m(зат)/m(ерітінді) × 100%', 'Пайыздық концентрация формуласы'],
+      ['Өлшеуіш колба', 'Ерітіндіні дәл көлемге дейін жеткізуге арналған ыдыс']
+    ];
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function renderMatch() {
+      const bank = document.getElementById('dragBank');
+      const areas = document.getElementById('dropAreas');
+      bank.innerHTML = '';
+      areas.innerHTML = '';
+
+      shuffle(matchPairs.map(p => p[1])).forEach((text, i) => {
+        const item = document.createElement('div');
+        item.className = 'drag-item';
+        item.draggable = true;
+        item.dataset.value = text;
+        item.textContent = text;
+        item.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', item.dataset.value));
+        bank.appendChild(item);
+      });
+
+      matchPairs.forEach((pair, i) => {
+        const box = document.createElement('div');
+        box.className = 'match-box';
+        box.innerHTML = `<strong>${i+1}. ${pair[0]}</strong><div class="drop-zone" data-answer="${pair[1]}">Осында апарыңыз</div>`;
+        areas.appendChild(box);
+      });
+
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', e => e.preventDefault());
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          const value = e.dataTransfer.getData('text/plain');
+          zone.textContent = value;
+          zone.dataset.chosen = value;
+        });
+      });
+      document.getElementById('matchSummary').textContent = 'Барлық ұғымдарды дұрыс сәйкестендіріңіз.';
+    }
+
+    function checkMatch() {
+      let score = 0;
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        if (zone.dataset.chosen === zone.dataset.answer) {
+          score++;
+          zone.style.borderColor = '#16a34a';
+          zone.style.background = '#dcfce7';
+        } else {
+          zone.style.borderColor = '#dc2626';
+          zone.style.background = '#fee2e2';
+        }
+      });
+      document.getElementById('matchSummary').innerHTML = `<strong>Нәтиже:</strong> ${score} / ${matchPairs.length}`;
+    }
+
+    function resetMatch() {
+      renderMatch();
+    }
+
+    // Test
+    const testQuestions = [
+      {
+        q:'0.20 M NaCl ерітіндісінің 0.50 л көлемін дайындау үшін неше моль NaCl қажет?',
+        options:['0.05 моль','0.10 моль','0.20 моль','0.50 моль'],
+        correct:1, explain:'n = C × V = 0.20 × 0.50 = 0.10 моль'
+      },
+      {
+        q:'10%-дық 200 г ерітінді дайындау үшін неше грамм NaCl керек?',
+        options:['10 г','20 г','30 г','40 г'],
+        correct:1, explain:'m(зат)=200×10/100=20 г'
+      },
+      {
+        q:'0.10 M CuSO₄ ерітіндісінің 100 мл көлемін дайындауға шамамен қанша грамм CuSO₄·5H₂O керек? M=249.68 г/моль',
+        options:['1.25 г','2.50 г','5.00 г','24.97 г'],
+        correct:1, explain:'m = C×V×M = 0.10×0.10×249.68 ≈ 2.50 г'
+      },
+      {
+        q:'Ерітіндіні өлшеуіш колбадағы белгіге дейін жеткізу не үшін қажет?',
+        options:['Тұзды тез еріту үшін','Нақты көлем алу үшін','Түсті өзгерту үшін','Температураны көтеру үшін'],
+        correct:1, explain:'Бұл әдіс ерітіндінің көлемін дәл етеді.'
+      },
+      {
+        q:'25 г еріген зат 250 г ерітіндіде болса, пайыздық концентрация қандай?',
+        options:['5%','10%','15%','20%'],
+        correct:1, explain:'ω=(25/250)×100%=10%'
+      },
+      {
+        q:'500 мл ерітіндіде 0.05 моль зат болса, молярлық концентрациясы қандай?',
+        options:['0.05 M','0.10 M','0.20 M','0.50 M'],
+        correct:1, explain:'500 мл = 0.50 л; C=0.05/0.50=0.10 M'
+      },
+      {
+        q:'Ерітіндіні бірнеше рет төңкеріп араластырудың негізгі мақсаты қандай?',
+        options:['Көлемді азайту','Ерітіндіні біртекті ету','Тұзды тұндыру','Суды буландыру'],
+        correct:1, explain:'Бұл ерітіндінің біртекті болуын қамтамасыз етеді.'
+      },
+      {
+        q:'0.30 M ерітіндіден 0.20 л алынса, онда еріген зат мөлшері қанша?',
+        options:['0.03 моль','0.06 моль','0.09 моль','0.12 моль'],
+        correct:1, explain:'n = C×V = 0.30×0.20=0.06 моль'
+      },
+      {
+        q:'Қай жағдайда концентрация өзгереді?',
+        options:['Ерітіндіні тек шайқағанда','Ерітіндіге қосымша су немесе тұз қосқанда','Колбаның сыртына жапсырма жапсырғанда','Тығынды жапқанда'],
+        correct:1, explain:'Құрамы өзгерсе ғана концентрация өзгереді.'
+      },
+      {
+        q:'Практикалық жұмыстың ең дұрыс қорытындысы қайсы?',
+        options:['Концентрация тек түс арқылы анықталады','Ерітінді дайындау үшін зат массасы мен көлемі дәл есептелуі керек','Кез келген ыдыспен дәл ерітінді дайындауға болады','Молярлық концентрацияда моль қажет емес'],
+        correct:1, explain:'Бұл — тәжірибенің негізгі идеясы.'
+      }
+    ];
+
+    function renderTest() {
+      const c = document.getElementById('testContainer');
+      c.innerHTML = '';
+      testQuestions.forEach((q, i) => {
+        const box = document.createElement('div');
+        box.className = 'test-q';
+        box.innerHTML = `
+          <h3>${i+1}. ${q.q}</h3>
+          ${q.options.map((opt, idx) => `
+            <label class="option">
+              <input type="radio" name="tq${i}" value="${idx}" onchange="updateTestBar()">
+              ${opt}
+            </label>
+          `).join('')}
+          <div id="texp${i}" class="sub" style="display:none;margin-top:10px;"></div>
+        `;
+        c.appendChild(box);
+      });
+      document.getElementById('testSummary').textContent = 'Жауаптарды таңдаңыз.';
+      updateTestBar();
+    }
+
+    function updateTestBar() {
+      const answered = testQuestions.filter((_, i) => document.querySelector(`input[name="tq${i}"]:checked`)).length;
+      document.getElementById('testBar').style.width = Math.round(answered / testQuestions.length * 100) + '%';
+    }
+
+    function gradeTest() {
+      let score = 0;
+      testQuestions.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="tq${i}"]:checked`);
+        const exp = document.getElementById('texp' + i);
+        exp.style.display = 'block';
+        if (chosen && Number(chosen.value) === q.correct) {
+          score++;
+          exp.innerHTML = `<span class="tag-ok">✅ Дұрыс.</span> ${q.explain}`;
+        } else {
+          exp.innerHTML = `<span class="tag-bad">❌ Қате.</span> Дұрыс жауап: <strong>${q.options[q.correct]}</strong>. ${q.explain}`;
+        }
+      });
+      let level = 'Қайталау керек';
+      if (score >= 9) level = 'Өте жоғары деңгей';
+      else if (score >= 7) level = 'Жақсы деңгей';
+      else if (score >= 5) level = 'Орташа деңгей';
+      document.getElementById('testSummary').innerHTML = `<strong>Нәтиже:</strong> ${score} / ${testQuestions.length}<br><strong>Бағалау:</strong> ${level}`;
+      updateTestBar();
+    }
+
+    // Problems
+    const problems = [
+      { q:'5%-дық 300 г ерітінді дайындау үшін неше грамм тұз керек?', answer:15, unit:'г', explain:'m=300×5/100=15 г' },
+      { q:'12%-дық 250 г ерітіндіде еріген зат массасы қанша?', answer:30, unit:'г', explain:'m=250×12/100=30 г' },
+      { q:'0.20 M NaCl ерітіндісінің 0.25 л көлемін дайындау үшін неше моль NaCl қажет?', answer:0.05, unit:'моль', tol:0.001, explain:'n=0.20×0.25=0.05 моль' },
+      { q:'0.10 M CuSO₄ ерітіндісінің 100 мл көлеміне шамамен қанша грамм CuSO₄·5H₂O қажет? M=249.68 г/моль', answer:2.50, unit:'г', tol:0.05, explain:'m=0.10×0.10×249.68≈2.50 г' },
+      { q:'8%-дық ерітіндіде 16 г еріген зат болса, ерітіндінің жалпы массасы қанша?', answer:200, unit:'г', explain:'m(ерітінді)=16×100/8=200 г' },
+      { q:'0.30 M ерітіндінің 0.50 л көлемінде қанша моль зат бар?', answer:0.15, unit:'моль', tol:0.001, explain:'n=0.30×0.50=0.15 моль' },
+      { q:'20 г тұзды 180 г суға ерітті. Пайыздық концентрациясы қанша?', answer:10, unit:'%', tol:0.01, explain:'m(ерітінді)=200 г; ω=(20/200)×100%=10%' },
+      { q:'500 мл ерітіндіде 0.125 моль зат бар. Молярлық концентрациясы қандай?', answer:0.25, unit:'M', tol:0.001, explain:'500 мл=0.5 л; C=0.125/0.5=0.25 M' }
+    ];
+
+    function renderProblems() {
+      const c = document.getElementById('problemsContainer');
+      c.innerHTML = '';
+      problems.forEach((p, i) => {
+        const box = document.createElement('div');
+        box.className = 'problem';
+        box.innerHTML = `
+          <h3>${i+1}. ${p.q}</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <input id="probInput${i}" type="number" step="0.001" style="min-width:180px;">
+            <span>${p.unit}</span>
+            <button class="btn" onclick="checkProblem(${i})">Тексеру</button>
+          </div>
+          <div id="probResult${i}" class="sub" style="margin-top:10px;"></div>
+        `;
+        c.appendChild(box);
+      });
+      document.getElementById('problemsSummary').textContent = 'Есептерді орындауды бастаңыз.';
+    }
+
+    function checkProblem(i) {
+      const p = problems[i];
+      const val = Number(document.getElementById('probInput'+i).value);
+      const tol = p.tol ?? 0.05;
+      const ok = Math.abs(val - p.answer) <= tol;
+      document.getElementById('probResult'+i).innerHTML = ok
+        ? `<span class="tag-ok">✅ Дұрыс.</span> ${p.explain}`
+        : `<span class="tag-bad">❌ Қате.</span> Дұрыс жауап: <strong>${p.answer}</strong> ${p.unit}. ${p.explain}`;
+      const solved = problems.filter((_,idx)=>document.getElementById('probResult'+idx).textContent.trim() !== '').length;
+      const correct = problems.filter((_,idx)=>document.getElementById('probResult'+idx).textContent.includes('✅')).length;
+      document.getElementById('problemsSummary').innerHTML = `<strong>Орындалғаны:</strong> ${solved} / ${problems.length}<br><strong>Дұрысы:</strong> ${correct} / ${problems.length}`;
+    }
+
+    showSlide(0);
+    resetLab();
+    renderMatch();
+    renderTest();
+    renderProblems();
+  </script>
+</body>
+</html>
